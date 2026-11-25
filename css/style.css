@@ -1,0 +1,51 @@
+html {
+    box-sizing: border-box;
+}
+
+*, ::after, ::before {
+    box-sizing: inherit;
+}
+
+/* .body {
+    background-color: #ddd;
+}
+
+.div1 {
+    min-width: 800px;
+    margin: 5%;
+}
+
+.header__h3 {
+    background-color: white;
+    padding: 20px;
+    margin: 0;
+    border-bottom: 3px solid #ddd;
+}
+
+.form {
+    display: flex;
+    background-color: white;
+    padding: 20px;
+}
+
+.input {
+    flex-grow: 1;
+    padding: 5px;
+    border: 1px solid #ddd;
+}
+
+.button--addTask {
+    padding: 5px;
+    margin-left: 20px;
+    border: none;
+    background-color: teal;
+    color: white;
+}
+
+.div2 {
+    margin: 10px 0;
+}
+
+.tasksList {
+    background-color: white;
+} */
