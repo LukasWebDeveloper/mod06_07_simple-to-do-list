@@ -27,12 +27,18 @@
     render();
   };
 
+  const toggleTaskDone = (taskIndex) => {
+    tasks[taskIndex].done = !tasks[taskIndex].done;
+    render();
+  };
+
   const render = () => {
     let htmlString = "";
 
     for (const task of tasks) {
       htmlString += `
         <li ${task.done ? "style=\"text-decoration: line-through\"" : ""}>
+          <button class="done js-done">zrobione?</button>
           ${task.content}
           <button class="remove js-remove">🗑️</button>
         </li>
@@ -46,6 +52,16 @@
     removeButtons.forEach((removeButton, index) => {
       removeButton.addEventListener("click", () => {
         removeTask(index);
+      });
+    });
+
+    document.querySelector(".js-tasksList").innerHTML = htmlString;
+
+    const toogleDoneButtons = document.querySelectorAll(".js-done");
+
+    toogleDoneButtons.forEach((toogleDoneButton, index) => {
+      toogleDoneButton.addEventListener("click", () => {
+        toggleTaskDone(index);
       });
     });
   };
