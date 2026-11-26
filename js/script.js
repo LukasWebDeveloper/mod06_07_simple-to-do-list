@@ -32,6 +32,24 @@
     render();
   };
 
+  const bindEvents = () => {
+    const removeButtons = document.querySelectorAll(".js-remove");
+
+    removeButtons.forEach((removeButton, index) => {
+      removeButton.addEventListener("click", () => {
+        removeTask(index);
+      });
+    });
+
+    const toogleDoneButtons = document.querySelectorAll(".js-done");
+
+    toogleDoneButtons.forEach((toogleDoneButton, index) => {
+      toogleDoneButton.addEventListener("click", () => {
+        toggleTaskDone(index);
+      });
+    });
+  };
+
   const render = () => {
     let htmlString = "";
 
@@ -47,23 +65,7 @@
 
     document.querySelector(".js-tasksList").innerHTML = htmlString;
 
-    const removeButtons = document.querySelectorAll(".js-remove");
-
-    removeButtons.forEach((removeButton, index) => {
-      removeButton.addEventListener("click", () => {
-        removeTask(index);
-      });
-    });
-
-    document.querySelector(".js-tasksList").innerHTML = htmlString;
-
-    const toogleDoneButtons = document.querySelectorAll(".js-done");
-
-    toogleDoneButtons.forEach((toogleDoneButton, index) => {
-      toogleDoneButton.addEventListener("click", () => {
-        toggleTaskDone(index);
-      });
-    });
+    bindEvents();
   };
 
   const onFormSubmit = (event) => {
