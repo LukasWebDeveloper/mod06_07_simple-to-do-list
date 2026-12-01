@@ -55,9 +55,9 @@
 
     for (const task of tasks) {
       htmlString += `
-        <li ${task.done ? "style=\"text-decoration: line-through\"" : ""}>
-          <button class="done js-done">zrobione?</button>
-          ${task.content}
+        <li class="task">
+          <button class="done js-done">${task.done ? "✓" : ""}</button>
+          <span class="taskText"  ${task.done ? "style=\"text-decoration: line-through\"" : ""}>${task.content}</span>
           <button class="remove js-remove">🗑️</button>
         </li>
       `;

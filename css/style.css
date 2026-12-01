@@ -6,46 +6,83 @@ html {
     box-sizing: inherit;
 }
 
-/* .body {
+.body {
     background-color: #ddd;
 }
 
-.div1 {
-    min-width: 800px;
-    margin: 5%;
+.container {
+    max-width: 900px;
+    padding: 20px;
+    margin: 0 auto;
 }
 
-.header__h3 {
-    background-color: white;
+.section {
+    margin: 10px 0;
+    background: white;
+}
+
+.section__header {
+    font-size: 20px;
     padding: 20px;
     margin: 0;
-    border-bottom: 3px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.section__body {
+    padding: 20px;
 }
 
 .form {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     background-color: white;
-    padding: 20px;
+    grid-gap: 20px
+}
+
+@media (max-width: 767px) {
+    .form {
+        grid-template-columns: 1fr;
+    }
 }
 
 .input {
-    flex-grow: 1;
-    padding: 5px;
+    padding: 10px;
     border: 1px solid #ddd;
 }
 
 .button--addTask {
-    padding: 5px;
-    margin-left: 20px;
-    border: none;
+    padding: 10px;
     background-color: teal;
     color: white;
+    border: none;
 }
-
-.div2 {
-    margin: 10px 0;
-}
-
+    
 .tasksList {
-    background-color: white;
-} */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.task {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.remove {
+    background-color: red;
+    border: none;
+    height: 28px;
+}
+
+.done {
+    background-color: green;
+    color: white;
+    height: 25px;
+    width: 25px;
+    margin: 5px;
+    margin-top: 0;
+}
